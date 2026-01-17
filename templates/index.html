@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComicVerse - Your Ultimate Comic Book Destination</title>
+
+```
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+```
+
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+<!-- ================= AUTH MODAL ================= -->
+
+<div id="authModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
+
+```
+<div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative">
+
+    <!-- SIGN IN -->
+    <form method="POST" action="/login" id="signInForm" class="space-y-4">
+        <div class="flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-gray-800">Welcome to ComicVerse</h2>
+            <button type="button" onclick="closeAuthModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <p class="text-gray-600">Sign in to access your comic collection</p>
+
+        <div>
+            <label>Email</label>
+            <input name="email" type="email" required class="input">
+        </div>
+
+        <div>
+            <label>Password</label>
+            <input name="password" type="password" required class="input">
+        </div>
+
+        <button type="submit" class="btn-primary">Sign In</button>
+
+        <p class="text-sm text-center">
+            Don’t have an account?
+            <button type="button" onclick="showSignUp()" class="text-indigo-600">Sign up</button>
+        </p>
+    </form>
+
+    <!-- SIGN UP -->
+    <form method="POST" action="/register" id="signUpForm" class="space-y-4 hidden">
+        <h2 class="text-2xl font-bold">Join ComicVerse</h2>
+
+        <input name="email" type="email" placeholder="Email" required class="input">
+        <input name="password" type="password" placeholder="Password" required class="input">
+        <input name="confirm_password" type="password" placeholder="Confirm Password" required class="input">
+
+        <button type="submit" class="btn-primary">Sign Up</button>
+
+        <p class="text-sm text-center">
+            Already have an account?
+            <button type="button" onclick="showSignIn()" class="text-indigo-600">Sign in</button>
+        </p>
+    </form>
+</div>
+```
+
+</div>
+
+<!-- ================= HEADER ================= -->
+
+<header class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between">
+
+```
+    <img class="h-8"
+         src="{{ url_for('static', filename='images/96c77411-869c-44a0-9328-3ac9b36b969a.jpeg') }}"
+         alt="ComicVerse">
+
+    <nav class="space-x-6">
+        <a href="/">Home</a>
+        <a href="/browse">Browse</a>
+        <a href="/genres">Genres</a>
+        <a href="/collection">My Collection</a>
+    </nav>
+
+</div>
+```
+
+</header>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="max-w-7xl mx-auto px-6 py-8">
+
+```
+<h1 class="text-4xl font-bold mb-6">Featured Comics</h1>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <div class="comic-panel">
+        <img src="{{ url_for('static', filename='images/superhero adventure.jpeg') }}">
+        <h3>Superhero Adventure</h3>
+        <p>$2.99</p>
+        <a href="/comic/1" class="btn-primary">Read</a>
+    </div>
+
+    <div class="comic-panel">
+        <img src="{{ url_for('static', filename='images/space odesey.jpeg') }}">
+        <h3>Space Odyssey</h3>
+        <p>$3.99</p>
+        <a href="/comic/2" class="btn-primary">Read</a>
+    </div>
+
+</div>
+```
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+flask
+requests
+flask_sqlalchemy
+flask-mysqldb
+werkzeug==2.0.3
